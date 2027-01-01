@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="ar">
 <head>
   <meta charset="utf-8" />
@@ -63,5 +63,18 @@
       audio.play().catch(() => {});
     });
   </script>
+<script>
+  window.addEventListener('load', function () {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: 'open-roses', title: 'Rose Bouquet Open', event: true });
+    }
+  });
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('.btn, #overlay') : null;
+    if (btn && window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: 'play-roses', title: 'Play Button Clicked', event: true });
+    }
+  });
+</script>
 </body>
 </html><script data-goatcounter="https://mzero0m-roses.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
